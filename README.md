@@ -50,6 +50,13 @@ The preparation script generates Flutter's Android/Gradle platform files with th
 - Orders: local list with Pending/Completed/Cancelled states, local state changes and local issue notes.
 - Persistence: SharedPreferences with JSON records; workers and orders remain on the same phone after restarting.
 
+## Admin and design updates
+
+- The admin panel is opened from the shield icon in the top app bar; the initial local PIN is `2468` and can be changed in the panel.
+- Admin can add, rename and remove skill categories, suspend/reactivate workers, edit registered worker details, and permanently delete registered workers.
+- Suspended workers are hidden from public search. Demo profiles cannot be permanently deleted or edited.
+- Urdu typography and spacing have been reduced and refined; the app now opens with a green-and-gold branded splash screen and more compact card styling.
+
 ## Important limitations
 
 This is a single-device prototype, **not a live marketplace**. Registration does not verify workers. Bookings and complaints are not sent to a worker or support team. Rates are visit fees only. There is no payment or scheduling server, account login, cloud synchronization, or real review system. The demo ratings are fictional; registered workers initially have no rating. Call/WhatsApp actions require an appropriate app or browser and valid registered numbers, and may require internet for WhatsApp.
