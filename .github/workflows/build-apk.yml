@@ -1,0 +1,58 @@
+
+name: Build Hunar Mand Pakistan APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract Flutter project
+        run: unzip -q zip.zip
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Prepare Android
+        working-directory: hunar_mand_pakistan
+        run: bash scripts/prepare_android.sh
+
+      - name: Install dependencies
+        working-directory: hunar_mand_pakistan
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: hunar_mand_pakistan
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        working-directory: hunar_mand_pakistan
+        run: flutter test
+
+      - name: Build APK
+        working-directory: hunar_mand_pakistan
+        run: flutter build apk --debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hunar-Mand-Pakistan-APK
+          path: hunar_mand_pakistan/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14
